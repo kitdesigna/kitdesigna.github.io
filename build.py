@@ -116,7 +116,7 @@ def logo_svg(cls='kd-logo'):
 
 def chrome(home=True):
     pre = '' if home else 'index.html'
-    return f'''<canvas class="kd-bgliquid" data-liquid data-liquid-tint data-liquid-dim=".2" data-liquid-scale="1.7" data-liquid-when="scrolled" aria-hidden="true"></canvas>
+    return f'''<canvas class="kd-bgliquid" data-liquid data-liquid-tint data-liquid-fixed data-liquid-quality=".6" data-liquid-dim=".2" data-liquid-scale="1.7" aria-hidden="true"></canvas>
 <div class="kd-curtain" id="curtain" aria-hidden="true">{logo_svg('kd-clogo')}</div>
 <header class="kd-top">
   <a class="kd-top__logo" href="{pre or '#top'}">{logo_svg()}</a>
@@ -169,9 +169,9 @@ def footer():
 SCRIPTS = '''<script src="js/vendor/gsap.min.js"></script>
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/vendor/lenis.min.js"></script>
-<script src="js/config.js"></script>
-<script src="js/live.js"></script>
-<script src="js/liquid.js"></script>
+<script src="js/config.js?v=4"></script>
+<script src="js/live.js?v=4"></script>
+<script src="js/liquid.js?v=4"></script>
 '''
 
 
@@ -295,8 +295,8 @@ def index(variant=False):
 {lightboxes()}
 {SCRIPTS}<script src="js/vendor/three.min.js"></script>
 <script src="js/kits-data.js"></script>
-<script src="js/main.js"></script>
-<script src="js/showroom.js"></script>
+<script src="js/main.js?v=4"></script>
+<script src="js/showroom.js?v=4"></script>
 </body>
 </html>
 '''
@@ -347,7 +347,7 @@ def kit_page(i, k):
 </main>
 {footer()}
 {lightboxes()}
-{SCRIPTS}<script src="js/main.js"></script>
+{SCRIPTS}<script src="js/main.js?v=4"></script>
 </body>
 </html>
 '''
@@ -412,7 +412,7 @@ def legal_page():
   <p>the content is made with care but comes without any guarantee. we are not responsible for the content of external sites we link to.</p>
 </main>
 {footer()}
-{SCRIPTS}<script src="js/main.js"></script>
+{SCRIPTS}<script src="js/main.js?v=4"></script>
 </body>
 </html>
 '''
