@@ -52,7 +52,7 @@
   window.addEventListener('pageshow', function (e) { if (e.persisted && curtain) { curtain.classList.remove('is-on'); curtain.classList.add('is-off'); } });
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+    if (!a || a.hasAttribute('download') || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
     var href = a.getAttribute('href');
     if (href.charAt(0) === '#') {
       e.preventDefault(); if (body.classList.contains('menu-open')) setMenu(false);
@@ -167,15 +167,13 @@
   }
 
   /* ---------------- wallpaper downloads start right away ---------------- */
+  // same origin, so the browser's own download kicks in instantly. only keep page transitions away from it
   d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[download]');
-    if (!a || location.protocol === 'file:' || !window.fetch || !window.URL) return;
-    e.preventDefault(); e.stopPropagation();
-    fetch(a.href).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (blob) {
-      var u = URL.createObjectURL(blob), t = d.createElement('a');
-      t.href = u; t.download = a.getAttribute('download') || 'kitdesigna-wallpaper.jpg'; d.body.appendChild(t); t.click();
-      setTimeout(function () { URL.revokeObjectURL(u); t.remove(); }, 1500);
-    }).catch(function () { location.href = a.href; });
+    if (!a) return;
+    e.stopPropagation();
+    var i = a.querySelector('i') || a.querySelector('b');
+    if (i && !i.dataset.txt) { i.dataset.txt = i.textContent; i.textContent = 'saving…'; setTimeout(function () { i.textContent = i.dataset.txt; delete i.dataset.txt; }, 1600); }
   }, true);
 
   /* ---------------- scroll reveals ---------------- */
