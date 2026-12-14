@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KIT DESIGNA · designing kits until a club uses one</title>
+<meta name="claude:search" content="Portfolio website for KIT DESIGNA, a designer of concept football kits. Dark one-pager with the latest kits, a 3D jersey rail, a kit wall, a weekly club vote, club requests, free phone wallpapers and a page per kit with rating, mockup and reel.">
+<meta name="description" content="concept football kits by kit designa. a new one most days, a weekly club vote and free phone wallpapers.">
+<meta property="og:title" content="KIT DESIGNA · designing kits until a club uses one">
+<meta property="og:description" content="concept football kits by kit designa. a new one most days, a weekly club vote and free phone wallpapers.">
+<meta property="og:image" content="https://kitdesigna.github.io/assets/og.jpg">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="kd-page kd-liquid is-loading" id="top">
+<div class="kd-loader" id="loader" aria-hidden="true"><canvas class="kd-loader__gl" data-liquid data-liquid-dim="1" data-liquid-scale="1.2"></canvas><span class="kd-llogo" aria-label="Kit Designa"><span class="kd-llogo__kit">KIT</span><span class="kd-llogo__des">DESIGNA</span></span><span class="kd-loader__pct" id="pct">0%</span></div>
+<canvas class="kd-bgliquid" data-liquid data-liquid-tint data-liquid-dim=".2" data-liquid-scale="1.7" data-liquid-when="scrolled" aria-hidden="true"></canvas>
+<div class="kd-curtain" id="curtain" aria-hidden="true"><span class="kd-clogo" aria-label="Kit Designa"><span class="kd-clogo__kit">KIT</span><span class="kd-clogo__des">DESIGNA</span></span></div>
+<header class="kd-top">
+  <a class="kd-top__logo" href="#top"><span class="kd-logo" aria-label="Kit Designa"><span class="kd-logo__kit">KIT</span><span class="kd-logo__des">DESIGNA</span></span></a>
+  <nav class="kd-top__nav" aria-label="Main"><a href="#kits">kits</a><a href="#wallpapers">wallpapers</a><a href="#vote">vote</a></nav>
+  <button class="kd-burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+<nav class="kd-menu" id="menu" aria-label="Menu" data-liquid-host>
+  <canvas class="kd-menu__gl" data-liquid data-liquid-dim=".42" data-liquid-scale="1.3" data-liquid-when="menu" aria-hidden="true"></canvas>
+  <ul class="kd-menu__list">
+    <li><a href="#kits">kits</a></li>
+    <li><a href="#wallpapers">wallpapers</a></li>
+    <li><a href="#vote">vote</a></li>
+  </ul>
+  <div class="kd-menu__foot">
+    <a href="https://www.instagram.com/kit_designa/" target="_blank" rel="noopener">instagram</a>
+    <a href="https://www.tiktok.com/@kit.designa" target="_blank" rel="noopener">tiktok</a>
+    <a href="https://www.youtube.com/@kit_designa" target="_blank" rel="noopener">youtube</a>
+  </div>
+</nav>
+
+<main>
+
+<section class="kd-hero kd-hero--liquid" id="hero" data-liquid-host>
+  <canvas class="kd-hero__gl" data-liquid data-liquid-scale="1.25" data-liquid-dim=".62" aria-hidden="true"></canvas>
+  <h1 class="kd-sr">KIT DESIGNA, concept football kits</h1>
+  <canvas class="kd-hero__txt" data-liquid data-liquid-textonly data-liquid-scale="1.25" data-liquid-text="KIT DESIGNA" data-liquid-y=".955" aria-hidden="true"></canvas>
+  <p class="kd-hero__mega" aria-hidden="true">KIT DESIGNA</p>
+  <div class="kd-hero__kit"><img src="assets/kitdesigna-kit.webp" alt="the kit designa kit, black with liquid silver" width="1300" height="1580" fetchpriority="high"></div>
+  <p class="kd-hero__intro">concept football kits for clubs that never asked. a new one most days.<br><span>day 22</span></p>
+  <a class="kd-scroll" href="#kits" aria-label="scroll down"><i></i></a>
+</section>
+
+<section class="kd-kits" id="kits">
+  <div class="kd-head"><h2>all kits</h2><p>drag the rail, tap a shirt to open it.</p></div>
+  <div class="kd-showroom" id="showroom">
+    <div class="kd-showroom__stage" data-liquid-host>
+      <canvas id="showroomGL"></canvas>
+      <div class="kd-showroom__ui">
+        <div class="kd-showroom__label"><span id="srIdx">1 / 20</span><b id="srName">AEK Athens</b><span id="srDay">day 1</span></div>
+        <div class="kd-showroom__ctrl"><button id="srPrev" aria-label="previous kit">←</button><button id="srNext" aria-label="next kit">→</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="kd-wall">
+    <div class="kd-wall__head"><div class="kd-chips" id="chips"><button class="kd-chip is-on" data-filter="all">all</button><button class="kd-chip" data-filter="bundesliga">Bundesliga</button><button class="kd-chip" data-filter="bundesliga2">2. Bundesliga</button><button class="kd-chip" data-filter="premier">Premier League</button><button class="kd-chip" data-filter="laliga">LaLiga</button><button class="kd-chip" data-filter="seriea">Serie A</button><button class="kd-chip" data-filter="ligue1">Ligue 1</button><button class="kd-chip" data-filter="superlig">Süper Lig</button><button class="kd-chip" data-filter="greece">Super League Greece</button><button class="kd-chip" data-filter="seriea_br">Brasileirão Série A</button><button class="kd-chip" data-filter="serieb">Brasileirão Série B</button><button class="kd-chip" data-filter="seriec">Brasileirão Série C</button><button class="kd-chip" data-filter="indonesia">Super League Indonesia</button><button class="kd-chip" data-filter="national3">National 3</button><button class="kd-chip" data-filter="countries">countries</button></div></div>
+    <div class="kd-wall__scroll" id="kitscroll"><div class="kd-wall__row" id="kitrow">
+        <a class="kd-kit" href="kit-aek.html" data-league="greece" data-kit="aek" style="--kc:#f2c200"><img src="assets/kits/aek.webp" alt="AEK Athens concept kit" draggable="false" width="904" height="1100"><span class="kd-kit__name"><span>AEK Athens</span><span class="kd-kit__score" data-score="aek"></span></span></a>
+        <a class="kd-kit" href="kit-real.html" data-league="laliga" data-kit="real" style="--kc:#e8e000"><img src="assets/kits/real.webp" alt="Real Madrid concept kit" draggable="false" width="904" height="1100"><span class="kd-kit__name"><span>Real Madrid</span><span class="kd-kit__score" data-score="real"></span></span></a>
+        <a class="kd-kit" href="kit-france.html" data-league="countries" data-kit="france" style="--kc:#2f6bff"><img src="assets/kits/france.webp" alt="France concept kit" draggable="false" width="904" height="1100"><span class="kd-kit__name"><span>France</span><span class="kd-kit__score" data-score="france"></span></span></a>
+        <a class="kd-kit" href="kit-auxerre.html" data-league="ligue1" data-kit="auxerre" style="--kc:#6fb6ff"><img src="assets/kits/auxerre.webp" alt="AJ Auxerre concept kit" draggable="false" width="904" height="1100"><span class="kd-kit__name"><span>AJ Auxerre</span><span class="kd-kit__score" data-score="auxerre"></span></span></a>
+        <a class="kd-kit" href="kit-paok.html" data-league="greece" data-kit="paok" style="--kc:#c9a24a"><img src="assets/kits/paok.webp" alt="PAOK concept kit" draggable="false" width="904" height="1100"><span class="kd-kit__name"><span>PAOK</span><span class="kd-kit__score" data-score="paok"></span></span></a>
+        <a class="kd-kit" href="kit-city.html" data-league="premier" data-kit="city" style="--kc:#8ad0ff"><img src="assets/kits/city.webp" alt="Man City concept kit" draggable="false" width="904" height="1100"><span class="kd-kit__name"><span>Man City</span><span class="kd-kit__score" data-score="city"></span></span></a>
+        <a class="kd-kit" href="kit-city-02.html" data-league="premier" data-kit="city-02" style="--kc:#c79a3e"><img src="assets/kits/city-02.webp" alt="Man City Third concept kit" draggable="false" width="904" height="1100"><span class="kd-kit__name"><span>Man City Third</span><span class="kd-kit__score" data-score="city-02"></span></span></a>
+        <a class="kd-kit" href="kit-torcy.html" data-league="national3" data-kit="torcy" style="--kc:#ff7a2f"><img src="assets/kits/torcy.webp" alt="US Torcy concept kit" draggable="false" width="904" height="1100"><span class="kd-kit__name"><span>US Torcy</span><span class="kd-kit__score" data-score="torcy"></span></span></a>
+        <a class="kd-kit" href="kit-botafogo.html" data-league="seriec" data-kit="botafogo" style="--kc:#d8202a"><img src="assets/kits/botafogo.webp" alt="Botafogo-PB concept kit" draggable="false" width="904" height="1100"><span class="kd-kit__name"><span>Botafogo-PB</span><span class="kd-kit__score" data-score="botafogo"></span></span></a>
+        <a class="kd-kit" href="kit-manu.html" data-league="premier" data-kit="manu" style="--kc:#ff5a1f"><img src="assets/kits/manu.webp" alt="Man United concept kit" draggable="false" width="904" height="1100"><span class="kd-kit__name"><span>Man United</span><span class="kd-kit__score" data-score="manu"></span></span></a>
+        <a class="kd-kit" href="kit-schalke.html" data-league="bundesliga" data-kit="schalke" style="--kc:#1f4fd8"><img src="assets/kits/schalke.webp" alt="Schalke 04 concept kit" draggable="false" width="904" height="1100"><span class="kd-kit__name"><span>Schalke 04</span><span class="kd-kit__score" data-score="schalke"></span></span></a>
+        <a class="kd-kit" href="kit-bvb.html" data-league="bundesliga" data-kit="bvb" style="--kc:#ffd400"><img src="assets/kits/bvb.webp" alt="Borussia Dortmund concept kit" draggable="false" width="904" height="1100"><span class="kd-kit__name"><span>Borussia Dortmund</span><span class="kd-kit__score" data-score="bvb"></span></span></a>
+        <a class="kd-kit" href="kit-juve.html" data-league="seriea" data-kit="juve" style="--kc:#ff7ad1"><img src="assets/kits/juve.webp" alt="Juventus concept kit" draggable="false" width="904" height="1100"><span class="kd-kit__name"><span>Juventus</span><span class="kd-kit__score" data-score="juve"></span></span></a>
+        <a class="kd-kit" href="kit-besiktas.html" data-league="superlig" data-kit="besiktas" style="--kc:#d9902e"><img src="assets/kits/besiktas.webp" alt="Beşiktaş concept kit" draggable="false" width="904" height="1100"><span class="kd-kit__name"><span>Beşiktaş</span><span class="kd-kit__score" data-score="besiktas"></span></span></a>
+        <a class="kd-kit" href="kit-leipzig.html" data-league="bundesliga" data-kit="leipzig" style="--kc:#5fb8ff"><img src="assets/kits/leipzig.webp" alt="RB Leipzig concept kit" draggable="false" width="904" height="1100"><span class="kd-kit__name"><span>RB Leipzig</span><span class="kd-kit__score" data-score="leipzig"></span></span></a>
+        <a class="kd-kit" href="kit-fortaleza.html" data-league="serieb" data-kit="fortaleza" style="--kc:#d8232a"><img src="assets/kits/fortaleza.webp" alt="Fortaleza concept kit" draggable="false" width="904" height="1100"><span class="kd-kit__name"><span>Fortaleza</span><span class="kd-kit__score" data-score="fortaleza"></span></span></a>
+        <a class="kd-kit" href="kit-st-pauli.html" data-league="bundesliga2" data-kit="st-pauli" style="--kc:#7a4a2a"><img src="assets/kits/st-pauli.webp" alt="FC St. Pauli concept kit" draggable="false" width="904" height="1100"><span class="kd-kit__name"><span>FC St. Pauli</span><span class="kd-kit__score" data-score="st-pauli"></span></span></a>
+        <a class="kd-kit" href="kit-persebaya.html" data-league="indonesia" data-kit="persebaya" style="--kc:#1fa36a"><img src="assets/kits/persebaya.webp" alt="Persebaya concept kit" draggable="false" width="904" height="1100"><span class="kd-kit__name"><span>Persebaya</span><span class="kd-kit__score" data-score="persebaya"></span></span></a>
+        <a class="kd-kit" href="kit-lens.html" data-league="ligue1" data-kit="lens" style="--kc:#d42a1f"><img src="assets/kits/lens.webp" alt="RC Lens concept kit" draggable="false" width="904" height="1100"><span class="kd-kit__name"><span>RC Lens</span><span class="kd-kit__score" data-score="lens"></span></span></a>
+        <a class="kd-kit" href="kit-bahia.html" data-league="seriea_br" data-kit="bahia" style="--kc:#2f6bff"><img src="assets/kits/bahia.webp" alt="EC Bahia concept kit" draggable="false" width="904" height="1100"><span class="kd-kit__name"><span>EC Bahia</span><span class="kd-kit__score" data-score="bahia"></span></span></a>
+    </div></div>
+  </div>
+</section>
+
+<section class="kd-walls" id="wallpapers">
+  <div class="kd-head"><h2>free wallpapers</h2><p>every kit as a phone wallpaper. tap to download, no sign-up.</p></div>
+  <div class="kd-walls__grid" id="wallGrid"><a class="kd-wp" href="assets/wallpapers/bahia.jpg" download="kitdesigna-bahia-wallpaper.jpg" style="--kc:#2f6bff"><img src="assets/wallpapers/bahia-thumb.jpg" alt="EC Bahia phone wallpaper" loading="lazy" width="360" height="780"><span>EC Bahia<i>download</i></span></a><a class="kd-wp" href="assets/wallpapers/lens.jpg" download="kitdesigna-lens-wallpaper.jpg" style="--kc:#d42a1f"><img src="assets/wallpapers/lens-thumb.jpg" alt="RC Lens phone wallpaper" loading="lazy" width="360" height="780"><span>RC Lens<i>download</i></span></a><a class="kd-wp" href="assets/wallpapers/persebaya.jpg" download="kitdesigna-persebaya-wallpaper.jpg" style="--kc:#1fa36a"><img src="assets/wallpapers/persebaya-thumb.jpg" alt="Persebaya phone wallpaper" loading="lazy" width="360" height="780"><span>Persebaya<i>download</i></span></a><a class="kd-wp" href="assets/wallpapers/st-pauli.jpg" download="kitdesigna-st-pauli-wallpaper.jpg" style="--kc:#7a4a2a"><img src="assets/wallpapers/st-pauli-thumb.jpg" alt="FC St. Pauli phone wallpaper" loading="lazy" width="360" height="780"><span>FC St. Pauli<i>download</i></span></a><a class="kd-wp" href="assets/wallpapers/fortaleza.jpg" download="kitdesigna-fortaleza-wallpaper.jpg" style="--kc:#d8232a"><img src="assets/wallpapers/fortaleza-thumb.jpg" alt="Fortaleza phone wallpaper" loading="lazy" width="360" height="780"><span>Fortaleza<i>download</i></span></a><a class="kd-wp" href="assets/wallpapers/leipzig.jpg" download="kitdesigna-leipzig-wallpaper.jpg" style="--kc:#5fb8ff"><img src="assets/wallpapers/leipzig-thumb.jpg" alt="RB Leipzig phone wallpaper" loading="lazy" width="360" height="780"><span>RB Leipzig<i>download</i></span></a><a class="kd-wp" href="assets/wallpapers/besiktas.jpg" download="kitdesigna-besiktas-wallpaper.jpg" style="--kc:#d9902e"><img src="assets/wallpapers/besiktas-thumb.jpg" alt="Beşiktaş phone wallpaper" loading="lazy" width="360" height="780"><span>Beşiktaş<i>download</i></span></a><a class="kd-wp" href="assets/wallpapers/juve.jpg" download="kitdesigna-juve-wallpaper.jpg" style="--kc:#ff7ad1"><img src="assets/wallpapers/juve-thumb.jpg" alt="Juventus phone wallpaper" loading="lazy" width="360" height="780"><span>Juventus<i>download</i></span></a><a class="kd-wp" href="assets/wallpapers/bvb.jpg" download="kitdesigna-bvb-wallpaper.jpg" style="--kc:#ffd400"><img src="assets/wallpapers/bvb-thumb.jpg" alt="Borussia Dortmund phone wallpaper" loading="lazy" width="360" height="780"><span>Borussia Dortmund<i>download</i></span></a><a class="kd-wp" href="assets/wallpapers/schalke.jpg" download="kitdesigna-schalke-wallpaper.jpg" style="--kc:#1f4fd8"><img src="assets/wallpapers/schalke-thumb.jpg" alt="Schalke 04 phone wallpaper" loading="lazy" width="360" height="780"><span>Schalke 04<i>download</i></span></a><a class="kd-wp" href="assets/wallpapers/manu.jpg" download="kitdesigna-manu-wallpaper.jpg" style="--kc:#ff5a1f"><img src="assets/wallpapers/manu-thumb.jpg" alt="Man United phone wallpaper" loading="lazy" width="360" height="780"><span>Man United<i>download</i></span></a><a class="kd-wp" href="assets/wallpapers/botafogo.jpg" download="kitdesigna-botafogo-wallpaper.jpg" style="--kc:#d8202a"><img src="assets/wallpapers/botafogo-thumb.jpg" alt="Botafogo-PB phone wallpaper" loading="lazy" width="360" height="780"><span>Botafogo-PB<i>download</i></span></a><a class="kd-wp" href="assets/wallpapers/torcy.jpg" download="kitdesigna-torcy-wallpaper.jpg" style="--kc:#ff7a2f"><img src="assets/wallpapers/torcy-thumb.jpg" alt="US Torcy phone wallpaper" loading="lazy" width="360" height="780"><span>US Torcy<i>download</i></span></a><a class="kd-wp" href="assets/wallpapers/city-02.jpg" download="kitdesigna-city-02-wallpaper.jpg" style="--kc:#c79a3e"><img src="assets/wallpapers/city-02-thumb.jpg" alt="Man City Third phone wallpaper" loading="lazy" width="360" height="780"><span>Man City Third<i>download</i></span></a><a class="kd-wp" href="assets/wallpapers/city.jpg" download="kitdesigna-city-wallpaper.jpg" style="--kc:#8ad0ff"><img src="assets/wallpapers/city-thumb.jpg" alt="Man City phone wallpaper" loading="lazy" width="360" height="780"><span>Man City<i>download</i></span></a><a class="kd-wp" href="assets/wallpapers/paok.jpg" download="kitdesigna-paok-wallpaper.jpg" style="--kc:#c9a24a"><img src="assets/wallpapers/paok-thumb.jpg" alt="PAOK phone wallpaper" loading="lazy" width="360" height="780"><span>PAOK<i>download</i></span></a><a class="kd-wp" href="assets/wallpapers/auxerre.jpg" download="kitdesigna-auxerre-wallpaper.jpg" style="--kc:#6fb6ff"><img src="assets/wallpapers/auxerre-thumb.jpg" alt="AJ Auxerre phone wallpaper" loading="lazy" width="360" height="780"><span>AJ Auxerre<i>download</i></span></a><a class="kd-wp" href="assets/wallpapers/france.jpg" download="kitdesigna-france-wallpaper.jpg" style="--kc:#2f6bff"><img src="assets/wallpapers/france-thumb.jpg" alt="France phone wallpaper" loading="lazy" width="360" height="780"><span>France<i>download</i></span></a><a class="kd-wp" href="assets/wallpapers/real.jpg" download="kitdesigna-real-wallpaper.jpg" style="--kc:#e8e000"><img src="assets/wallpapers/real-thumb.jpg" alt="Real Madrid phone wallpaper" loading="lazy" width="360" height="780"><span>Real Madrid<i>download</i></span></a><a class="kd-wp" href="assets/wallpapers/aek.jpg" download="kitdesigna-aek-wallpaper.jpg" style="--kc:#f2c200"><img src="assets/wallpapers/aek-thumb.jpg" alt="AEK Athens phone wallpaper" loading="lazy" width="360" height="780"><span>AEK Athens<i>download</i></span></a></div>
+  <div class="kd-walls__more"><button class="kd-more" id="wallMore" hidden>load more</button></div>
+</section>
+
+<section class="kd-vote" id="vote">
+  <div class="kd-vote__inner">
+    <div class="kd-panel kd-vote__poll">
+      <p class="kd-eyebrow">weekly vote</p>
+      <h2>which club next?</h2>
+      <p class="kd-panel__sub">one vote per person. the winner gets designed next week.</p>
+      <div class="kd-poll" id="poll" data-poll="2026-w51"><button class="kd-opt" data-option="Hajduk Split"><span class="kd-opt__bar"></span><span class="kd-opt__name">Hajduk Split</span><span class="kd-opt__pct"></span></button><button class="kd-opt" data-option="Feyenoord"><span class="kd-opt__bar"></span><span class="kd-opt__name">Feyenoord</span><span class="kd-opt__pct"></span></button><button class="kd-opt" data-option="Rapid Wien"><span class="kd-opt__bar"></span><span class="kd-opt__name">Rapid Wien</span><span class="kd-opt__pct"></span></button><button class="kd-opt" data-option="Club Brugge"><span class="kd-opt__bar"></span><span class="kd-opt__name">Club Brugge</span><span class="kd-opt__pct"></span></button></div>
+      <p class="kd-note" id="pollNote"></p>
+    </div>
+    <div class="kd-vote__side">
+      <div class="kd-panel">
+        <p class="kd-eyebrow">request</p>
+        <h3>your club isn't in the vote?</h3>
+        <form class="kd-req" id="reqForm" autocomplete="off">
+          <label class="kd-sr" for="reqClub">club name</label>
+          <input id="reqClub" name="club" placeholder="type a club" maxlength="40" required>
+          <button type="submit">send</button>
+        </form>
+        <p class="kd-note" id="reqNote"></p>
+      </div>
+      <div class="kd-vote__lists">
+        <div class="kd-panel kd-top5"><p class="kd-eyebrow">most requested</p><ol id="reqTop"><li class="kd-muted">no requests yet</li></ol></div>
+        <div class="kd-panel kd-queue"><p class="kd-eyebrow">this week</p><ul><li><b>Union Berlin</b><span>day 22</span></li><li><b>Venezia</b><span>day 23</span></li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="kd-about" id="about">
+  <p>one guy, photoshop and a new kit most days. no club asked for any of these. the counter keeps going until one does.</p>
+</section>
+
+</main>
+<footer class="kd-foot" data-liquid-host>
+  <canvas class="kd-foot__gl" data-liquid data-liquid-text="KIT DESIGNA" data-liquid-dim=".3" data-liquid-y=".87" aria-hidden="true"></canvas>
+  <p class="kd-foot__word" aria-hidden="true">KIT DESIGNA</p>
+  <div class="kd-foot__inner">
+    <a class="kd-foot__cta" href="index.html#vote">your club<br>could be next.</a>
+    <div class="kd-foot__cols">
+      <div><h3>menu</h3><a href="index.html#kits">kits</a><a href="index.html#wallpapers">wallpapers</a><a href="index.html#vote">vote</a></div>
+      <div><h3>follow</h3><a href="https://www.instagram.com/kit_designa/" target="_blank" rel="noopener">instagram</a><a href="https://www.tiktok.com/@kit.designa" target="_blank" rel="noopener">tiktok</a><a href="https://www.youtube.com/@kit_designa" target="_blank" rel="noopener">youtube</a></div>
+      <div><h3>now</h3><span>day 22</span><span>Union Berlin on the desk</span><span><span data-clock>--:--</span> in switzerland</span></div>
+    </div>
+  </div>
+  <p class="kd-foot__copy">© 2026 KIT DESIGNA · fan concepts, not affiliated with any club or brand · <a href="legal.html">legal &amp; privacy</a></p>
+</footer>
+
+<div class="kd-lb" id="lightbox" aria-hidden="true">
+  <button class="kd-lb__close" id="lbClose" aria-label="Close">×</button>
+  <button class="kd-lb__prev" id="lbPrev" aria-label="Previous">←</button>
+  <figure class="kd-lb__fig"><img id="lbImg" alt=""><video id="lbVid" playsinline controls></video><figcaption id="lbCap"></figcaption></figure>
+  <button class="kd-lb__next" id="lbNext" aria-label="Next">→</button>
+</div>
+
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/lenis.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/live.js"></script>
+<script src="js/liquid.js"></script>
+<script src="js/vendor/three.min.js"></script>
+<script src="js/kits-data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/showroom.js"></script>
+</body>
+</html>
