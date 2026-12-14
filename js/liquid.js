@@ -13,7 +13,9 @@
     'precision highp float;',
     'uniform vec2 uRes;uniform float uTime;uniform vec2 uMouse;uniform float uHover;',
     'uniform sampler2D uText;uniform float uHasText;uniform float uDim;uniform float uScale;uniform float uTextOnly;uniform vec3 uTint;uniform float uTintAmt;',
-    'float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}',
+    // exact small-integer hash: phones round huge floats differently per call, which tore seams into the liquid
+    'float m97(float x){return x-97.*floor((x+.5)/97.);}',
+    'float hash(vec2 i){i=vec2(m97(i.x),m97(i.y));float h=m97(i.x*i.x*7.+i.x*3.+i.y);h=m97(h*h*5.+h*11.+i.y*i.y);return h/97.;}',
     'float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);',
     ' return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x),u.y);}',
     'float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<3;i++){v+=a*noise(p);p=m*p;a*=.5;}return v;}',
@@ -86,7 +88,10 @@
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.uniform1i(U.uText, 0);
 
-    var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 1.5) * (opts.quality || 1);
+    var mob = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+    var cap = mob ? (opts.text ? 1.25 : 1) : 1.5;
+    var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, cap) * (opts.quality || 1);
+    var fps = mob ? 30 : 45, lastW = 0;
     function drawText() {
       if (!opts.text) return;
       tc.width = W; tc.height = H; tctx.clearRect(0, 0, W, H);
@@ -104,6 +109,9 @@
     }
     function resize() {
       var r = canvas.getBoundingClientRect();
+      // phones: the url bar changes the height while scrolling. ignore that, only react to real width changes
+      if (mob && lastW && Math.abs(r.width - lastW) < 2 && opts.fixed) return;
+      lastW = r.width;
       W = Math.max(2, Math.round(r.width * dpr)); H = Math.max(2, Math.round(r.height * dpr));
       canvas.width = W; canvas.height = H; gl.viewport(0, 0, W, H); gl.uniform2f(U.uRes, W, H);
       drawText();
@@ -128,13 +136,12 @@
       requestAnimationFrame(frame);
       if (!visible || (reduced && last)) return;
       if (opts.when === 'menu' && !document.body.classList.contains('menu-open')) return;
-      if (opts.when === 'scrolled' && window.scrollY < window.innerHeight * 0.55 && now - last < 400) return;
-      if (now - last < 1000 / 45) return; // ~45fps is plenty for a slow liquid
+      if (now - last < 1000 / fps - 2) return; // a slow liquid doesn't need more
       last = now;
       mouse.x += (mouse.tx - mouse.x) * 0.08; mouse.y += (mouse.ty - mouse.y) * 0.08; mouse.h += (mouse.th - mouse.h) * 0.05;
       gl.uniform1f(U.uTime, (now - t0) / 1000 + (opts.seed || 0));
       gl.uniform2f(U.uMouse, mouse.x, mouse.y); gl.uniform1f(U.uHover, mouse.h);
-      if (tint.hold > 0) tint.hold -= 1 / 45; else tint.target = 0;
+      if (tint.hold > 0) tint.hold -= 1 / fps; else tint.target = 0;
       tint.amt += (tint.target - tint.amt) * (tint.target > tint.amt ? 0.12 : 0.03);
       gl.uniform1f(U.uTintAmt, tint.amt);
       if (opts.textOnly) gl.clear(gl.COLOR_BUFFER_BIT);
@@ -166,6 +173,8 @@
         host: c.closest('[data-liquid-host]') || c,
         textOnly: c.hasAttribute('data-liquid-textonly'),
         when: c.getAttribute('data-liquid-when') || '',
+        quality: parseFloat(c.getAttribute('data-liquid-quality') || '1'),
+        fixed: c.hasAttribute('data-liquid-fixed'),
         seed: i * 17.3
       });
     });

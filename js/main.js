@@ -102,11 +102,19 @@
   if (loader && hasGSAP && !reduced) {
     gsap.set(['.kd-llogo__kit', '.kd-llogo__des'], { letterSpacing: '0em', marginRight: '0em', opacity: 0 });
     var pct = $('#pct'), pc = { v: 0 };
+    // phones get a longer loader: the wipe waits until everything is loaded and the gpu had time to warm up, so nothing stutters after
+    var mob = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+    var T = mob ? 2.1 : 1.15, ready = false, waiting = false;
+    function go() { ready = true; if (waiting) { waiting = false; tl.play(); } }
+    function arm() { setTimeout(go, mob ? 900 : 0); }
+    if (document.readyState === 'complete') arm(); else on(window, 'load', arm);
+    setTimeout(go, 9000); // never hang on a slow asset
     var tl = gsap.timeline({ onComplete: function () { finishLoad(); } });
-    if (pct) tl.to(pc, { v: 100, duration: 1.15, ease: 'power2.inOut', onUpdate: function () { pct.textContent = Math.round(pc.v) + '%'; } }, 0);
+    if (pct) tl.to(pc, { v: 100, duration: T, ease: 'power2.inOut', onUpdate: function () { pct.textContent = Math.round(pc.v) + '%'; } }, 0);
     tl.to('.kd-llogo__kit', { opacity: 1, letterSpacing: '.62em', marginRight: '-.62em', duration: 0.7, ease: 'expo.out' }, 0.35)
       .to('.kd-llogo__des', { opacity: 1, letterSpacing: '.34em', marginRight: '-.34em', duration: 0.7, ease: 'expo.out' }, 0.42)
-      .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 0.9, ease: 'expo.inOut', onStart: heroIn }, 1.35);
+      .addPause(T + 0.15, function () { if (ready) tl.play(); else waiting = true; })
+      .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 0.9, ease: 'expo.inOut', onStart: heroIn }, T + 0.2);
   } else { finishLoad(); }
 
   /* ---------------- hero dust (floodlight particles) ---------------- */

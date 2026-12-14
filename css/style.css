@@ -363,7 +363,7 @@ body.kd-liquid { background: transparent; }
 .kd-bgliquid { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: block; }
 .kd-liquid .kd-hero--liquid { background: transparent; }
 .kd-liquid .kd-hero--liquid { overflow: visible; z-index: 0; }
-.kd-hero--liquid .kd-hero__gl { height: auto; bottom: -45svh; -webkit-mask-image: linear-gradient(#000 45%, rgba(0,0,0,.6) 62%, rgba(0,0,0,.2) 82%, transparent 100%); mask-image: linear-gradient(#000 45%, rgba(0,0,0,.6) 62%, rgba(0,0,0,.2) 82%, transparent 100%); z-index: -1; }
+.kd-hero--liquid .kd-hero__gl { height: calc(100% + 45svh); bottom: auto; -webkit-mask-image: linear-gradient(#000 45%, rgba(0,0,0,.6) 62%, rgba(0,0,0,.2) 82%, transparent 100%); mask-image: linear-gradient(#000 45%, rgba(0,0,0,.6) 62%, rgba(0,0,0,.2) 82%, transparent 100%); z-index: -1; }
 .kd-liquid .kd-kits, .kd-liquid .kd-walls, .kd-liquid .kd-vote, .kd-liquid .kd-about { position: relative; z-index: 1; }
 .kd-liquid .kd-hero--liquid .kd-hero__kit, .kd-liquid .kd-hero--liquid .kd-hero__intro { z-index: 2; }
 .kd-liquid .kd-kits { padding-top: calc(var(--gap) * 1.2); }
@@ -378,7 +378,7 @@ body.kd-liquid { background: transparent; }
 .kd-liquid .kd-kit, .kd-liquid .kd-wp, .kd-liquid .kd-opt, .kd-liquid .kd-wpdl, .kd-liquid .kd-fig { background-color: rgba(14, 14, 15, .55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 0 0 1px rgba(220,223,228,.16), inset 0 1px 0 rgba(255,255,255,.06); }
 .kd-liquid .kd-kit { background-image: radial-gradient(70% 60% at 50% 45%, color-mix(in oklab, var(--kc) 36%, transparent), transparent 75%); }
 .kd-liquid .kd-chip { background: rgba(14,14,15,.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-.kd-liquid .kd-showroom { max-width: none; padding: 0; }
+.kd-liquid .kd-showroom { max-width: none; padding: 0; margin-bottom: clamp(100px, 11vw, 160px); }
 .kd-liquid .kd-showroom__stage { background: transparent; box-shadow: none; border-radius: 0; height: min(84svh, 820px); }
 .kd-liquid .kd-showroom__stage::after { display: none; }
 .kd-liquid .kd-showroom__ui { left: var(--pad); right: var(--pad); }
@@ -415,8 +415,11 @@ body.kd-liquid { background: transparent; }
   .kd-foot__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kd-liquid .kd-vote__inner { grid-template-columns: minmax(0, 1fr); }
   .kd-top__nav { display: none; }
-  .kd-hero__kit { top: 46%; height: min(62svh, 96vw); }
-  .kd-hero__intro { top: 92px; max-width: 60vw; font-size: 15px; }
+  .kd-hero__kit { top: 40%; height: min(58svh, 92vw); }
+  .kd-hero__intro { top: calc(40% + min(29svh, 46vw) + 18px); left: var(--pad); right: var(--pad); max-width: none; text-align: center; font-size: 15px; }
+  .kd-hero__intro br { display: none; }
+  .kd-hero__intro span { display: block; margin-top: 6px; }
+  .kd-bgliquid { height: 100lvh; bottom: auto; }
   .kd-hero--liquid .kd-scroll { display: none; }
 }
 @media (max-width: 560px) {
