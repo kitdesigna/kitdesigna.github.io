@@ -15,8 +15,8 @@ SOCIAL = {
 }
 
 # what is being designed now + this week's queue (shown under the vote)
-DESK = {'club': 'Union Berlin', 'day': 22}
-QUEUE = [('Union Berlin', 22), ('Venezia', 23)]
+DESK = {'club': 'Partizan', 'day': 23}
+QUEUE = [('Partizan', 23), ('Union Berlin', 24)]
 
 # contact for the legal page (name + e-mail are required in CH/EU for the privacy notice)
 LEGAL = dict(name='Nevio Donzé', country='Switzerland', email='donze.nevio@gmail.com')
@@ -67,11 +67,13 @@ KITS = [
          line='red with a yellow sash coming down from the shoulder.'),
     dict(id='bahia', name='EC Bahia', short='Bahia', day=21, color='#2f6bff', league='seriea_br', supplier='Puma', sponsor='none',
          line='black on top, then red and white stripes melting out of it.'),
+    dict(id='vitoria', name='Vitória SC', short='Vitória', day=22, color='#d6d6d6', league='portugal', supplier='hummel', sponsor='none',
+         line='black shirt, white dots spilling down from a clean chest band.'),
 ]
 
 LEAGUES = [('all', 'all'), ('bundesliga', 'Bundesliga'), ('bundesliga2', '2. Bundesliga'), ('premier', 'Premier League'), ('laliga', 'LaLiga'), ('seriea', 'Serie A'),
            ('ligue1', 'Ligue 1'), ('superlig', 'Süper Lig'), ('greece', 'Super League Greece'), ('seriea_br', 'Brasileirão Série A'), ('serieb', 'Brasileirão Série B'), ('seriec', 'Brasileirão Série C'),
-           ('indonesia', 'Super League Indonesia'),
+           ('portugal', 'Liga Portugal'), ('indonesia', 'Super League Indonesia'),
            ('national3', 'National 3'), ('countries', 'countries')]
 LEAGUE_NAME = dict(LEAGUES)
 
