@@ -15,8 +15,8 @@ SOCIAL = {
 }
 
 # what is being designed now + this week's queue (shown under the vote)
-DESK = {'club': 'Partizan', 'day': 23}
-QUEUE = [('Partizan', 23), ('Union Berlin', 24)]
+DESK = {'club': 'Kaiserslautern', 'day': 26}
+QUEUE = [('Kaiserslautern', 26), ('Rayo Vallecano', 27)]
 
 # contact for the legal page (name + e-mail are required in CH/EU for the privacy notice)
 LEGAL = dict(name='Nevio Donzé', country='Switzerland', email='donze.nevio@gmail.com')
@@ -69,11 +69,17 @@ KITS = [
          line='black on top, then red and white stripes melting out of it.'),
     dict(id='vitoria', name='Vitória SC', short='Vitória', day=22, color='#d6d6d6', league='portugal', supplier='hummel', sponsor='none',
          line='black shirt, white dots spilling down from a clean chest band.'),
+    dict(id='partizan', name='Partizan', short='Partizan', day=23, color='#e3262b', league='serbia', supplier='Kappa', sponsor='none',
+         line='black, with red smoke and a star burning through it.'),
+    dict(id='union', name='Union Berlin', short='Union', day=24, color='#e2001a', league='bundesliga', supplier='adidas', sponsor='raisin',
+         line='scratched black fading into red at the hem, yellow cuffs.'),
+    dict(id='porto', name='FC Porto', short='Porto', day=25, color='#2f5fa8', league='portugal', supplier='New Balance', sponsor='Betano',
+         line='blue satin glow, with the dragon rising out of the light at the bottom.'),
 ]
 
 LEAGUES = [('all', 'all'), ('bundesliga', 'Bundesliga'), ('bundesliga2', '2. Bundesliga'), ('premier', 'Premier League'), ('laliga', 'LaLiga'), ('seriea', 'Serie A'),
            ('ligue1', 'Ligue 1'), ('superlig', 'Süper Lig'), ('greece', 'Super League Greece'), ('seriea_br', 'Brasileirão Série A'), ('serieb', 'Brasileirão Série B'), ('seriec', 'Brasileirão Série C'),
-           ('portugal', 'Liga Portugal'), ('indonesia', 'Super League Indonesia'),
+           ('portugal', 'Liga Portugal'), ('serbia', 'Serbian SuperLiga'), ('indonesia', 'Super League Indonesia'),
            ('national3', 'National 3'), ('countries', 'countries')]
 LEAGUE_NAME = dict(LEAGUES)
 
@@ -171,9 +177,9 @@ def footer():
 SCRIPTS = '''<script src="js/vendor/gsap.min.js"></script>
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/vendor/lenis.min.js"></script>
-<script src="js/config.js?v=4"></script>
-<script src="js/live.js?v=4"></script>
-<script src="js/liquid.js?v=4"></script>
+<script src="js/config.js?v=5"></script>
+<script src="js/live.js?v=5"></script>
+<script src="js/liquid.js?v=5"></script>
 '''
 
 
@@ -297,8 +303,8 @@ def index(variant=False):
 {lightboxes()}
 {SCRIPTS}<script src="js/vendor/three.min.js"></script>
 <script src="js/kits-data.js"></script>
-<script src="js/main.js?v=4"></script>
-<script src="js/showroom.js?v=4"></script>
+<script src="js/main.js?v=5"></script>
+<script src="js/showroom.js?v=5"></script>
 </body>
 </html>
 '''
@@ -349,10 +355,46 @@ def kit_page(i, k):
 </main>
 {footer()}
 {lightboxes()}
-{SCRIPTS}<script src="js/main.js?v=4"></script>
+{SCRIPTS}<script src="js/main.js?v=5"></script>
 </body>
 </html>
 '''
+
+
+def hanger_in_neck(im):
+    """black hanger shoulders inside the collar, like in the reels (all kits share the same template neck)"""
+    import numpy as np
+    from PIL import Image
+    a = np.array(im).astype(np.float32)
+    # inner edge of the front collar, measured on the template (x -> y, 904px wide cutout)
+    bx = np.array([338, 340, 355, 370, 385, 400, 415, 430, 445, 460, 475, 490, 505, 520, 535, 550, 565, 568], np.float32)
+    by = np.array([20, 26, 48, 60, 68, 73, 77, 79, 81, 82, 80, 79, 76, 70, 63, 51, 29, 22], np.float32)
+    H, W = a.shape[:2]
+    S = 4  # supersample for clean edges
+    ys, xs = np.mgrid[0:120 * S, 330 * S:575 * S].astype(np.float32) / S
+    B = np.interp(xs, bx, by) + 1.5
+    c = (xs - 452) / 118.0
+    thick = 26 * np.clip(1 - np.abs(c) ** 3.2, 0, 1)
+    T = B - thick
+    inside = (ys >= T) & (ys <= B) & (thick > 1)
+    m = inside.astype(np.float32).reshape(120, S, 245, S).mean((1, 3))
+    depth = np.clip((ys - T) / np.maximum(thick, 1), 0, 1).reshape(120, S, 245, S).mean((1, 3))
+    top_hl = (np.abs(ys - T) < 1.6) & (thick > 1)
+    hl = top_hl.astype(np.float32).reshape(120, S, 245, S).mean((1, 3))
+    shade = (np.clip((T - ys) / 7, 0, 1) * (np.clip(1 - (T - ys) / 7, 0, 1)) * (thick > 1)).reshape(120, S, 245, S).mean((1, 3))
+    reg = a[0:120, 330:575, :3]
+    reg *= (1 - 0.35 * shade)[..., None]                        # soft shadow on the inner neck above it
+    plastic = 22 + 26 * (1 - depth) ** 2                        # black plastic, a touch lighter at the top
+    col = plastic[..., None] * np.array([1.0, 1.0, 1.08])
+    col = col * (1 - hl[..., None]) + np.array([92, 92, 100]) * hl[..., None]
+    reg[:] = reg * (1 - m[..., None]) + col * m[..., None]
+    # the wire runs from the middle of the plate up out of the neck
+    xs1 = np.arange(575 - 330)
+    wire = np.clip(1.6 - np.abs(xs1 + 330 - 452), 0, 1)[None, :] * (np.arange(120)[:, None] <= 82 - 26)
+    reg[:] = reg * (1 - wire[..., None]) + np.array([24, 24, 28]) * wire[..., None]
+    a[0:120, 330:575, :3] = reg
+    a[0:60, 449:456, 3] = np.maximum(a[0:60, 449:456, 3], 255 * (np.abs(np.arange(449, 456) - 452) < 2)[None, :])
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 
 def texture(kid):
@@ -360,6 +402,7 @@ def texture(kid):
     import io
     from PIL import Image
     im = Image.open('assets/kits/%s.webp' % kid).convert('RGBA')
+    im = hanger_in_neck(im)
     im = im.resize((640, round(640 * im.height / im.width)), Image.LANCZOS)
     buf = io.BytesIO(); im.save(buf, 'WEBP', quality=82, method=6)
     return buf.getvalue()
@@ -414,7 +457,7 @@ def legal_page():
   <p>the content is made with care but comes without any guarantee. we are not responsible for the content of external sites we link to.</p>
 </main>
 {footer()}
-{SCRIPTS}<script src="js/main.js?v=4"></script>
+{SCRIPTS}<script src="js/main.js?v=5"></script>
 </body>
 </html>
 '''

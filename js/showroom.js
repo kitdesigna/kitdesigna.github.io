@@ -2,7 +2,7 @@
    KIT DESIGNA — 3D SHOWROOM (three.js r149), based on the nevio portfolio showroom
    Every jersey is a real 3D "inflated" mesh: front + back are
    displaced by a height map made from the shirt silhouette,
-   hung on a black hanger with a chrome hook.
+   hung on a black hanger with a black wire hook.
    Textures are embedded (kits-data.js) so it runs on file:// too.
    ========================================================= */
 (function () {
@@ -63,6 +63,7 @@
 
   var chrome = new T.MeshStandardMaterial({ color: 0xdfe1ea, roughness: 0.12, metalness: 1 });
   var plastic = new T.MeshStandardMaterial({ color: 0x141418, roughness: 0.35, metalness: 0.1 });
+  var wireMat = new T.MeshStandardMaterial({ color: 0x18181c, roughness: 0.32, metalness: 0.55 }); // black hanger wire, like the reels
   var RAIL_Y = 2.75;
   var rail = new T.Mesh(new T.CylinderGeometry(0.04, 0.04, 30, 20), chrome);
   rail.rotation.z = Math.PI / 2; rail.position.set(0, RAIL_Y, 0); scene.add(rail);
@@ -107,11 +108,15 @@
     var sh = new T.CatmullRomCurve3([[-0.6, -0.4, 0], [-0.32, -0.24, 0], [0, -0.16, 0], [0.32, -0.24, 0], [0.6, -0.4, 0]].map(function (p) { return new T.Vector3().fromArray(p); }));
     grp.add(new T.Mesh(new T.TubeGeometry(sh, 40, 0.028, 10, false), plastic));
     [-1, 1].forEach(function (s) { var cap = new T.Mesh(new T.SphereGeometry(0.028, 12, 10), plastic); cap.position.set(s * 0.6, -0.4, 0); grp.add(cap); });
-    // chrome hook: neck up to the rail, curling over it
+    // black wire hook like in the reels: straight up out of the collar, then an open loop around the rail.
+    // the shoulders of the hanger are painted into the neck of every texture (build.py hanger_in_neck)
+    var O = RAIL_Y_OFFSET;
     var hook = new T.CatmullRomCurve3([
-      [0, -0.16, 0], [0, 0.0, 0], [0, 0.12, 0], [0.02, 0.2, 0.0], [0.0, RAIL_Y_OFFSET + 0.07, 0.07], [0.0, RAIL_Y_OFFSET + 0.1, 0.0], [0.0, RAIL_Y_OFFSET + 0.07, -0.07], [0.0, RAIL_Y_OFFSET, -0.085]
+      [0, -0.045, 0.004], [0, 0.06, 0.004], [0, O - 0.1, 0.004], [0.004, O - 0.045, 0.05], [0.018, O + 0.03, 0.072],
+      [0.036, O + 0.078, 0.026], [0.054, O + 0.072, -0.042], [0.066, O + 0.015, -0.074], [0.07, O - 0.035, -0.052]
     ].map(function (p) { return new T.Vector3().fromArray(p); }));
-    grp.add(new T.Mesh(new T.TubeGeometry(hook, 48, 0.013, 8, false), chrome));
+    grp.add(new T.Mesh(new T.TubeGeometry(hook, 64, 0.011, 8, false), wireMat));
+    var tip = new T.Mesh(new T.SphereGeometry(0.011, 10, 8), wireMat); tip.position.set(0.07, O - 0.035, -0.052); grp.add(tip);
     return grp;
   }
   var RAIL_Y_OFFSET = 0.26;      // hook top sits this much above the shirt collar
