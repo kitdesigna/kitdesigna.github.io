@@ -15,8 +15,8 @@ SOCIAL = {
 }
 
 # what is being designed now + this week's queue (shown under the vote)
-DESK = {'club': 'Kaiserslautern', 'day': 26}
-QUEUE = [('Kaiserslautern', 26), ('Rayo Vallecano', 27)]
+DESK = {'club': 'Benfica', 'day': 28}
+QUEUE = [('Benfica', 28), ('Corinthians', 29)]
 
 # contact for the legal page (name + e-mail are required in CH/EU for the privacy notice)
 LEGAL = dict(name='Nevio Donzé', country='Switzerland', email='donze.nevio@gmail.com')
@@ -75,6 +75,10 @@ KITS = [
          line='scratched black fading into red at the hem, yellow cuffs.'),
     dict(id='porto', name='FC Porto', short='Porto', day=25, color='#2f5fa8', league='portugal', supplier='New Balance', sponsor='Betano',
          line='blue satin glow, with the dragon rising out of the light at the bottom.'),
+    dict(id='kaiserslautern', name='1. FC Kaiserslautern', short='Kaiserslautern', day=26, color='#e1251b', league='bundesliga2', supplier='Castore', sponsor='NovoLine',
+         line='black, scribbled over in red until it looks like the betze at night.'),
+    dict(id='rayo', name='Rayo Vallecano', short='Rayo', day=27, color='#e30613', league='laliga', supplier='umbro', sponsor='Digi',
+         line='white, with little red lightning bolts raining down at an angle, gold trim.'),
 ]
 
 LEAGUES = [('all', 'all'), ('bundesliga', 'Bundesliga'), ('bundesliga2', '2. Bundesliga'), ('premier', 'Premier League'), ('laliga', 'LaLiga'), ('seriea', 'Serie A'),
