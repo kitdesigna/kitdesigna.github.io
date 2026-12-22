@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /liquid.html
+
+Sitemap: https://kitdesigna.github.io/sitemap.xml

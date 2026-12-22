@@ -62,7 +62,7 @@
   var form = $('#reqForm');
   function loadTop() {
     var ol = $('#reqTop'); if (!ol || !live) return;
-    api('request_top?select=club,requests&limit=5').then(function (rows) {
+    api('request_top?select=club,requests&limit=10').then(function (rows) {
       if (!rows || !rows.length) return;
       ol.innerHTML = '';
       rows.forEach(function (r) {

@@ -106,7 +106,16 @@ REELS = sum(1 for k in KITS if k['reel'])
 
 
 
-def head(title, desc):
+SITE = 'https://kitdesigna.github.io/'
+
+
+def head(title, desc, path='', image='assets/og.jpg', ld=None, og_type='website'):
+    import json as _json
+    url = SITE + path
+    img = SITE + image
+    ld_html = ''
+    if ld:
+        ld_html = '<script type="application/ld+json">' + _json.dumps(ld, ensure_ascii=False) + '</script>\n'
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -115,15 +124,68 @@ def head(title, desc):
 <title>{E(title)}</title>
 <meta name="claude:search" content="Portfolio website for KIT DESIGNA, a designer of concept football kits. Dark one-pager with the latest kits, a 3D jersey rail, a kit wall, a weekly club vote, club requests, free phone wallpapers and a page per kit with rating, mockup and reel.">
 <meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{url}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="KIT DESIGNA">
+<meta property="og:type" content="{og_type}">
+<meta property="og:url" content="{url}">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
-<meta property="og:image" content="https://kitdesigna.github.io/assets/og.jpg">
+<meta property="og:image" content="{img}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{E(title)}">
+<meta name="twitter:description" content="{E(desc)}">
+<meta name="twitter:image" content="{img}">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
-</head>
+{ld_html}</head>
 '''
+
+
+def home_ld():
+    return [
+        {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'KIT DESIGNA', 'url': SITE,
+         'description': 'concept football kits, a new one most days'},
+        {'@context': 'https://schema.org', '@type': 'Organization', 'name': 'KIT DESIGNA', 'url': SITE,
+         'logo': SITE + 'assets/og.jpg', 'sameAs': list(SOCIAL.values())},
+        {'@context': 'https://schema.org', '@type': 'ItemList', 'name': 'concept football kits',
+         'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'url': SITE + k['page'], 'name': k['name'] + ' concept kit'}
+                             for i, k in enumerate(sorted(KITS, key=lambda k: -k['day']))]},
+    ]
+
+
+def kit_ld(k):
+    return [
+        {'@context': 'https://schema.org', '@type': 'VisualArtwork', 'name': k['name'] + ' concept kit',
+         'artform': 'football kit design', 'url': SITE + k['page'],
+         'image': [SITE + 'assets/kits/%s.webp' % k['id'], SITE + 'assets/wallpapers/%s.jpg' % k['id']],
+         'description': k['line'], 'creator': {'@type': 'Organization', 'name': 'KIT DESIGNA', 'url': SITE},
+         'about': {'@type': 'SportsTeam', 'name': k['name'], 'sport': 'Football'}},
+        {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'kits', 'item': SITE + '#kits'},
+            {'@type': 'ListItem', 'position': 2, 'name': k['name'], 'item': SITE + k['page']}]},
+    ]
+
+
+def sitemap():
+    import datetime, os
+    def lm(f):
+        return datetime.date.fromtimestamp(os.path.getmtime(f)).isoformat() if os.path.exists(f) else datetime.date.today().isoformat()
+    urls = [(SITE, 'daily', '1.0', datetime.date.today().isoformat())]
+    for k in sorted(KITS, key=lambda k: -k['day']):
+        urls.append((SITE + k['page'], 'monthly', '0.8', lm('assets/kits/%s.webp' % k['id'])))
+    urls.append((SITE + 'legal.html', 'yearly', '0.2', lm('legal.html')))
+    out = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+    for u, cf, pr, d in urls:
+        out.append(f'  <url><loc>{u}</loc><lastmod>{d}</lastmod><changefreq>{cf}</changefreq><priority>{pr}</priority>')
+        if u.endswith('.html') and 'legal' not in u:
+            kid = [k for k in KITS if SITE + k['page'] == u][0]['id']
+            out.append(f'    <image:image><image:loc>{SITE}assets/wallpapers/{kid}.jpg</image:loc></image:image>')
+        out.append('  </url>')
+    out.append('</urlset>')
+    return '\n'.join(out) + '\n'
 
 
 def logo_svg(cls='kd-logo'):
@@ -185,9 +247,9 @@ def footer():
 SCRIPTS = '''<script src="js/vendor/gsap.min.js"></script>
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/vendor/lenis.min.js"></script>
-<script src="js/config.js?v=5"></script>
-<script src="js/live.js?v=5"></script>
-<script src="js/liquid.js?v=5"></script>
+<script src="js/config.js?v=6"></script>
+<script src="js/live.js?v=6"></script>
+<script src="js/liquid.js?v=6"></script>
 '''
 
 
@@ -241,8 +303,9 @@ def index(variant=False):
     opts = ''.join(f'<button class="kd-opt" data-option="{E(o)}"><span class="kd-opt__bar"></span><span class="kd-opt__name">{E(o)}</span><span class="kd-opt__pct"></span></button>' for o in VOTE['options'])
     walls = ''.join(f'''<a class="kd-wp" href="assets/wallpapers/{k['id']}.jpg" download="kitdesigna-{k['id']}-wallpaper.jpg" style="--kc:{k['color']}"><img src="assets/wallpapers/{k['id']}-thumb.jpg" alt="{E(k['name'])} phone wallpaper" loading="lazy" width="360" height="780"><span>{E(k['name'])}<i>download</i></span></a>''' for k in sorted(KITS, key=lambda k: -k['day']))
     HERO = hero_liquid() if variant else hero_classic()
-    return head('KIT DESIGNA · designing kits until a club uses one',
-                'concept football kits by kit designa. a new one most days, a weekly club vote and free phone wallpapers.') + f'''<body class="kd-page kd-liquid is-loading" id="top">
+    return head('KIT DESIGNA · concept football kits, designing kits until a club uses one',
+                'concept football kits by kit designa. a new one most days, a weekly club vote and free phone wallpapers.',
+                path='', ld=home_ld()) + f'''<body class="kd-page kd-liquid is-loading" id="top">
 <div class="kd-loader" id="loader" aria-hidden="true"><canvas class="kd-loader__gl" data-liquid data-liquid-dim="1" data-liquid-scale="1.2"></canvas>{logo_svg('kd-llogo')}<span class="kd-loader__pct" id="pct">0%</span></div>
 {chrome()}
 <main>
@@ -311,8 +374,8 @@ def index(variant=False):
 {lightboxes()}
 {SCRIPTS}<script src="js/vendor/three.min.js"></script>
 <script src="js/kits-data.js"></script>
-<script src="js/main.js?v=5"></script>
-<script src="js/showroom.js?v=5"></script>
+<script src="js/main.js?v=6"></script>
+<script src="js/showroom.js?v=6"></script>
 </body>
 </html>
 '''
@@ -324,7 +387,9 @@ def kit_page(i, k):
     reel = (f'<div class="kd-kstage__reel"><video src="assets/reels/{k["id"]}.mp4" poster="assets/reels/{k["id"]}-poster.jpg" muted loop playsinline preload="none" data-autoplay></video></div>'
             if k['reel'] else '')
     stars = ''.join(f'<button data-v="{n}" aria-label="rate {n} out of 10">{n}</button>' for n in range(1, 11))
-    return head(f'{k["name"]} concept kit · KIT DESIGNA', f'{k["name"]} concept kit, day {k["day"]}. {k["line"]}') + f'''<body class="kd-page kd-liquid kd-kitpage">
+    return head(f'{k["name"]} concept kit (day {k["day"]}) · KIT DESIGNA',
+                f'{k["name"]} concept football kit by kit designa, day {k["day"]}. {k["line"]} {LEAGUE_NAME.get(k["league"], "")}, {k["supplier"]}.',
+                path=k['page'], image=f'assets/reels/{k["id"]}-poster.jpg', ld=kit_ld(k), og_type='article') + f'''<body class="kd-page kd-liquid kd-kitpage">
 {chrome(False)}
 <main id="top">
   <a class="kd-back" href="index.html#kits"><span>←</span> all kits</a>
@@ -353,7 +418,7 @@ def kit_page(i, k):
       <div class="kd-rate__btns" id="rateBtns">{stars}</div>
       <p class="kd-note" id="rateNote"></p>
     </section>
-    <a class="kd-wpdl" href="assets/wallpapers/{k['id']}.jpg" download="kitdesigna-{k['id']}-wallpaper.jpg"><img src="assets/wallpapers/{k['id']}-thumb.jpg" alt="" width="360" height="780" loading="lazy"><span><b>get it as a wallpaper</b>free, 1179×2556, tap to download</span></a>
+    <a class="kd-wpdl" href="assets/wallpapers/{k['id']}.jpg" download="kitdesigna-{k['id']}-wallpaper.jpg"><img src="assets/wallpapers/{k['id']}-thumb.jpg" alt="{E(k['name'])} concept kit phone wallpaper" width="360" height="780" loading="lazy"><span><b>get it as a wallpaper</b>free, 1179×2556, tap to download</span></a>
     <p class="kd-disc">fan concept. not an official product of the club or the brands.</p>
   </div>
   <a class="kd-nextkit" href="{nxt['page']}" style="--kc:{nxt['color']}">
@@ -363,7 +428,7 @@ def kit_page(i, k):
 </main>
 {footer()}
 {lightboxes()}
-{SCRIPTS}<script src="js/main.js?v=5"></script>
+{SCRIPTS}<script src="js/main.js?v=6"></script>
 </body>
 </html>
 '''
@@ -431,7 +496,7 @@ def legal_page():
     mail = LEGAL['email']
     contact = (f'<a href="mailto:{E(mail)}">{E(mail)}</a>' if mail
                else f'a direct message on <a href="{SOCIAL["instagram"]}" target="_blank" rel="noopener">instagram</a>')
-    return head('legal & privacy · KIT DESIGNA', 'imprint, privacy notice and disclaimer of kitdesigna.github.io') + f'''<body class="kd-page kd-liquid kd-legalpage">
+    return head('legal & privacy · KIT DESIGNA', 'imprint, privacy notice and disclaimer of kitdesigna.github.io', path='legal.html') + f'''<body class="kd-page kd-liquid kd-legalpage">
 {chrome(False)}
 <main id="top" class="kd-legal">
   <a class="kd-back" href="index.html"><span>←</span> back</a>
@@ -465,7 +530,7 @@ def legal_page():
   <p>the content is made with care but comes without any guarantee. we are not responsible for the content of external sites we link to.</p>
 </main>
 {footer()}
-{SCRIPTS}<script src="js/main.js?v=5"></script>
+{SCRIPTS}<script src="js/main.js?v=6"></script>
 </body>
 </html>
 '''
@@ -473,11 +538,13 @@ def legal_page():
 
 if __name__ == '__main__':
     open('index.html', 'w').write(index(True))
-    open('liquid.html', 'w').write('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=index.html"><link rel="canonical" href="index.html"><title>KIT DESIGNA</title>')
+    open('liquid.html', 'w').write('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=index.html"><link rel="canonical" href="https://kitdesigna.github.io/"><meta name="robots" content="noindex"><title>KIT DESIGNA</title>')
     for f in glob.glob('kit-*.html'):
         os.remove(f)
     for i, k in enumerate(KITS):
         open(k['page'], 'w').write(kit_page(i, k))
     open('legal.html', 'w').write(legal_page())
     open('js/kits-data.js', 'w').write(kits_data())
+    open('sitemap.xml', 'w').write(sitemap())
+    open('robots.txt', 'w').write('User-agent: *\nAllow: /\nDisallow: /liquid.html\n\nSitemap: ' + SITE + 'sitemap.xml\n')
     print('built index.html +', len(KITS), 'kit pages')
