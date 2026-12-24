@@ -16,7 +16,7 @@ SOCIAL = {
 
 # what is being designed now + this week's queue (shown under the vote)
 DESK = {'club': 'Hajduk Split', 'day': 33}
-QUEUE = [('Hajduk Split', 33), ('Celtic', 34), ('FC Basel', 35)]
+QUEUE = [('Hajduk Split', 33), ('Celtic', 34), ('Olympiacos', 35)]
 
 # contact for the legal page (name + e-mail are required in CH/EU for the privacy notice)
 LEGAL = dict(name='Nevio Donzé', country='Switzerland', email='donze.nevio@gmail.com')
