@@ -15,8 +15,8 @@ SOCIAL = {
 }
 
 # what is being designed now + this week's queue (shown under the vote)
-DESK = {'club': 'Benfica', 'day': 32}
-QUEUE = [('Benfica', 32), ('Hajduk Split', 33), ('Celtic', 34), ('FC Basel', 35)]
+DESK = {'club': 'Hajduk Split', 'day': 33}
+QUEUE = [('Hajduk Split', 33), ('Celtic', 34), ('FC Basel', 35)]
 
 # contact for the legal page (name + e-mail are required in CH/EU for the privacy notice)
 LEGAL = dict(name='Nevio Donzé', country='Switzerland', email='donze.nevio@gmail.com')
@@ -85,6 +85,8 @@ KITS = [
          line='black checkerboard, thin gold piping, zagreb 1945 across the hem.'),
     dict(id='frankfurt', name='Eintracht Frankfurt', short='Frankfurt', day=31, color='#e1000f', league='bundesliga', supplier='adidas', sponsor='indeed',
          line='white, with red veins running all over it like a heat map, black trim.'),
+    dict(id='benfica', name='SL Benfica', short='Benfica', day=32, color='#e2001a', league='portugal', supplier='adidas', sponsor='none',
+         line='red, with white light rays bursting out of the crest. a nod to the estádio da luz.'),
 ]
 
 LEAGUES = [('all', 'all'), ('bundesliga', 'Bundesliga'), ('bundesliga2', '2. Bundesliga'), ('premier', 'Premier League'), ('laliga', 'LaLiga'), ('seriea', 'Serie A'),
