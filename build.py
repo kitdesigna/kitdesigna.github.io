@@ -15,8 +15,8 @@ SOCIAL = {
 }
 
 # what is being designed now + this week's queue (shown under the vote)
-DESK = {'club': 'Hajduk Split', 'day': 33}
-QUEUE = [('Hajduk Split', 33), ('Celtic', 34), ('Olympiacos', 35)]
+DESK = {'club': 'Celtic', 'day': 34}
+QUEUE = [('Celtic', 34), ('Olympiacos', 35), ('Napoli', 36)]
 
 # contact for the legal page (name + e-mail are required in CH/EU for the privacy notice)
 LEGAL = dict(name='Nevio Donzé', country='Switzerland', email='donze.nevio@gmail.com')
@@ -87,6 +87,8 @@ KITS = [
          line='white, with red veins running all over it like a heat map, black trim.'),
     dict(id='benfica', name='SL Benfica', short='Benfica', day=32, color='#e2001a', league='portugal', supplier='adidas', sponsor='none',
          line='red, with white light rays bursting out of the crest. a nod to the estádio da luz.'),
+    dict(id='hajduk-split', name='HNK Hajduk Split', short='Hajduk', day=33, color='#2440c8', league='croatia', supplier='adidas', sponsor='none',
+         line='blue and white checks waving like a flag, falling into the red šahovnica at the hem. old-school trefoil.'),
 ]
 
 LEAGUES = [('all', 'all'), ('bundesliga', 'Bundesliga'), ('bundesliga2', '2. Bundesliga'), ('premier', 'Premier League'), ('laliga', 'LaLiga'), ('seriea', 'Serie A'),
