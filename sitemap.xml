@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://kitdesigna.github.io/</loc><lastmod>2026-12-24</lastmod><changefreq>daily</changefreq><priority>1.0</priority>
+  <url><loc>https://kitdesigna.github.io/</loc><lastmod>2026-12-25</lastmod><changefreq>daily</changefreq><priority>1.0</priority>
   </url>
   <url><loc>https://kitdesigna.github.io/kit-benfica.html</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
     <image:image><image:loc>https://kitdesigna.github.io/assets/wallpapers/benfica.jpg</image:loc></image:image>
@@ -92,6 +92,6 @@
   <url><loc>https://kitdesigna.github.io/kit-aek.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
     <image:image><image:loc>https://kitdesigna.github.io/assets/wallpapers/aek.jpg</image:loc></image:image>
   </url>
-  <url><loc>https://kitdesigna.github.io/legal.html</loc><lastmod>2026-12-24</lastmod><changefreq>yearly</changefreq><priority>0.2</priority>
+  <url><loc>https://kitdesigna.github.io/legal.html</loc><lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.2</priority>
   </url>
 </urlset>
