@@ -262,7 +262,7 @@ SCRIPTS = '''<script src="js/vendor/gsap.min.js"></script>
 
 
 def kit_card(k):
-    return f'''<a class="kd-kit" href="{k['page']}" data-league="{k['league']}" data-kit="{k['id']}" style="--kc:{k['color']}"><img src="assets/kits/{k['id']}.webp" alt="{E(k['name'])} concept kit" draggable="false" width="904" height="1100"><span class="kd-kit__name"><span>{E(k['name'])}</span><span class="kd-kit__score" data-score="{k['id']}"></span></span></a>'''
+    return f'''<a class="kd-kit" href="{k['page']}" data-league="{k['league']}" data-kit="{k['id']}" style="--kc:{k['color']}"><img src="assets/kits/{k['id']}.webp" alt="{E(k['name'])} concept kit" draggable="false" width="904" height="1100" loading="lazy" decoding="async"><span class="kd-kit__name"><span>{E(k['name'])}</span><span class="kd-kit__score" data-score="{k['id']}"></span></span></a>'''
 
 
 def latest_cards():
